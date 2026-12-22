@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # toolchain path
 Toolchain=$(cd ../openwrt*/toolchain-mipsel*/bin; pwd)'/mipsel-openwrt-linux-'
@@ -117,7 +118,7 @@ else
 fi
 
 make mt7621_build_defconfig
-make CROSS_COMPILE=${Toolchain} STAGING_DIR=${Staging}
+make PYTHON=python2 CROSS_COMPILE=${Toolchain} STAGING_DIR=${Staging}
 make savedefconfig
 mkdir archive
 cat defconfig > archive/mt7621_defconfig
